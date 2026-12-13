@@ -1,0 +1,44 @@
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2.4rem;
+    background-color: var(--color-bg-card);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.85;
+        }
+
+        .brand-logo {
+            width: 4.2rem;
+            height: 4.2rem;
+            border-radius: 1rem;
+            object-fit: cover;
+            background-color: #0b1116; 
+            border: 1px solid rgba(44, 230, 194, 0.35);
+        }
+
+        .brand-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 0.03rem;
+
+            .accent {
+                color: var(--accent-color);
+            }
+        }
+    }
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
