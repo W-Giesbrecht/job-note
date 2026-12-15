@@ -36,7 +36,7 @@
       cursor: pointer;
       user-select: none; // Verhindert versehentliches Text-Markieren beim Antippen
       -webkit-tap-highlight-color: transparent; // Entfernt den hässlichen blauen Standard-Klickblitz auf Android/iOS
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
       // 1. Druck-Effekt beim Antippen (funktioniert auf Handy & Desktop, geht beim Loslassen sofort zurück)
       &:active {
@@ -47,8 +47,9 @@
       // 2. Schwebe-Effekt NUR auf Geräten mit echter Maus (bleibt auf Mobile nicht hängen!)
       @media (hover: hover) {
         &:hover {
-          transform: translateY(-0.4rem);
+          transform: scale(1.02);
           border-color: var(--accent-color);
+          box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.35);
         }
 
         // Wenn man am PC erst hovert und dann klickt, gewinnt der Druck-Effekt:
