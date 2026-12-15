@@ -1,10 +1,35 @@
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --bg-primary: #0b1116;      
-  --bg-card: #131c24;         
-  --text-primary: #f0f6f8;   
-  --text-muted: #8fa3b0;     
-  --accent-color: #2ce6c2;    
+  --bg-primary: #0b1116;
+  --bg-card: #131c24;
+  --text-primary: #f0f6f8;
+  --text-muted: #8fa3b0;
+  --accent-color: #2ce6c2;
   --accent-secondary: #1e7898;
+  --border-color: rgba(255, 255, 255, 0.08);
 }
 
 *,
@@ -16,19 +41,18 @@
 }
 
 html {
-    font-size: 62.5%;
-    scroll-behavior: smooth;
+  font-size: 62.5%;
+  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
   font-size: 1.6rem;
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.5;
 }
-
 
 a {
   color: inherit;
@@ -36,7 +60,11 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font-family:
+    'Plus Jakarta Sans',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   font-size: inherit;
   color: inherit;
   background: none;

@@ -1,0 +1,72 @@
+.home-container {
+  padding: 2.4rem 1.6rem;
+  max-width: 100rem;
+  margin: 0 auto;
+
+  .welcome {
+    margin-bottom: 2.4rem;
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      font-size: 1.6rem;
+      color: var(--text-muted);
+    }
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.2rem;
+      padding: 2.4rem;
+      box-shadow: 0 0.4rem 1.6rem rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      user-select: none; // Verhindert versehentliches Text-Markieren beim Antippen
+      -webkit-tap-highlight-color: transparent; // Entfernt den hässlichen blauen Standard-Klickblitz auf Android/iOS
+      transition: transform 0.15s ease, border-color 0.2s ease;
+
+      // 1. Druck-Effekt beim Antippen (funktioniert auf Handy & Desktop, geht beim Loslassen sofort zurück)
+      &:active {
+        transform: scale(0.97);
+        border-color: var(--accent-color);
+      }
+
+      // 2. Schwebe-Effekt NUR auf Geräten mit echter Maus (bleibt auf Mobile nicht hängen!)
+      @media (hover: hover) {
+        &:hover {
+          transform: translateY(-0.4rem);
+          border-color: var(--accent-color);
+        }
+
+        // Wenn man am PC erst hovert und dann klickt, gewinnt der Druck-Effekt:
+        &:active {
+          transform: scale(0.97);
+        }
+      }
+
+      h2 {
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+      }
+
+      p {
+        font-size: 1.5rem;
+        color: var(--text-muted);
+      }
+    }
+  }
+}
