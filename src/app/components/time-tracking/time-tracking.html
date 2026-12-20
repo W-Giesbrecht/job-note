@@ -1,1 +1,39 @@
-<p>time-tracking works!</p>
+<main class="time-container">
+  <section class="page-header">
+    <h1>Arbeitszeit</h1>
+    <p>Start- und Endzeit einstellen – Nettozeit wird sofort berechnet.</p>
+  </section>
+
+  <section class="calculator-card">
+    <div class="time-field">
+      <label for="start-time">Start</label>
+      <input id="start-time" type="time" [(ngModel)]="startTime" />
+    </div>
+
+    <div class="time-field">
+      <label for="end-time">Ende</label>
+      <input id="end-time" type="time" [(ngModel)]="endTime" />
+    </div>
+
+    <div class="break-field">
+      <span class="break-label">Pause (Minuten)</span>
+      <div class="break-buttons">
+        @for (option of breakOptions; track option) {
+          <button
+            type="button"
+            class="break-btn"
+            [class.active]="breakMinutes === option"
+            (click)="setBreak(option)"
+          >
+            {{ option }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="result-box">
+      <span class="result-label">Arbeitszeit (netto)</span>
+      <span class="result-value">{{ netWorkTime }}</span>
+    </div>
+  </section>
+</main>
