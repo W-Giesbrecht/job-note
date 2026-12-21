@@ -30,10 +30,40 @@
         }
       </div>
     </div>
-
     <div class="result-box">
       <span class="result-label">Arbeitszeit (netto)</span>
       <span class="result-value">{{ netWorkTime }}</span>
     </div>
+    <button type="button" class="save-btn" (click)="saveEntry()">Schicht speichern</button>
   </section>
+  @if (entries.length > 0) {
+    <section class="history-section">
+      <h2>Gespeicherte Schichten</h2>
+
+      <div class="history-list">
+        @for (entry of entries; track entry.id) {
+          <article class="history-item">
+            <div class="history-info">
+              <span class="history-date">{{ entry.date }}</span>
+              <span class="history-times">
+                {{ entry.startTime }} – {{ entry.endTime }} ({{ entry.breakMinutes }} Min. Pause)
+              </span>
+            </div>
+
+            <div class="history-actions">
+              <span class="history-hours">{{ entry.netWorkTime }}</span>
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteEntry(entry.id)"
+                aria-label="Eintrag löschen"
+              >
+                ✕
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
 </main>

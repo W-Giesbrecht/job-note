@@ -1,0 +1,194 @@
+.overview-container {
+  padding: 2.4rem 1.6rem;
+  max-width: 60rem;
+  margin: 0 auto;
+
+  .page-header {
+    margin-bottom: 2.4rem;
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+    }
+  }
+
+  .month-switcher {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1.2rem;
+    padding: 0.8rem;
+    margin-bottom: 1.6rem;
+
+    .current-month {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .nav-btn {
+      width: 4rem;
+      height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      line-height: 1;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 0.8rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease;
+
+      &:active {
+        transform: scale(0.92);
+        border-color: var(--accent-color);
+        color: var(--accent-color);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--accent-color);
+          color: var(--accent-color);
+        }
+      }
+    }
+  }
+
+  .summary-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 2.4rem;
+
+    .summary-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.2rem;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+
+      .summary-label {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .summary-value {
+        font-size: 2.6rem;
+        font-weight: 700;
+        color: var(--text-primary);
+
+        &.accent {
+          color: var(--accent-color);
+        }
+      }
+    }
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    .history-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.2rem;
+      padding: 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.2rem;
+
+      .history-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+
+        .history-date {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--text-primary);
+        }
+
+        .history-times {
+          font-size: 1.3rem;
+          color: var(--text-muted);
+        }
+      }
+
+      .history-actions {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+
+        .history-hours {
+          font-size: 1.8rem;
+          font-weight: 700;
+          color: var(--accent-color);
+          white-space: nowrap;
+        }
+
+        .delete-btn {
+          width: 3.2rem;
+          height: 3.2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.4rem;
+          color: var(--text-muted);
+          background-color: var(--bg-primary);
+          border: 1px solid var(--border-color);
+          border-radius: 0.8rem;
+          cursor: pointer;
+          user-select: none;
+          -webkit-tap-highlight-color: transparent;
+          transition: transform 0.15s ease, color 0.2s ease, border-color 0.2s ease;
+
+          &:active {
+            transform: scale(0.92);
+            color: #ff6b6b;
+            border-color: #ff6b6b;
+          }
+
+          @media (hover: hover) {
+            &:hover {
+              color: #ff6b6b;
+              border-color: #ff6b6b;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    background-color: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: 1.2rem;
+    padding: 3.2rem 1.6rem;
+    text-align: center;
+
+    p {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+    }
+  }
+}

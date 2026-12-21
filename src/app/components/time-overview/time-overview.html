@@ -1,0 +1,61 @@
+<main class="overview-container">
+  <section class="page-header">
+    <h1>Monatsübersicht</h1>
+    <p>Wähle einen Monat aus, um deine Schichten und Gesamtstunden zu prüfen.</p>
+  </section>
+
+  <!-- Monats-Umschalter -->
+  <section class="month-switcher">
+    <button type="button" class="nav-btn" (click)="previousMonth()" aria-label="Vorheriger Monat">
+      ‹
+    </button>
+    <span class="current-month">{{ currentMonthName }}</span>
+    <button type="button" class="nav-btn" (click)="nextMonth()" aria-label="Nächster Monat">
+      ›
+    </button>
+  </section>
+
+  <!-- Zusammenfassung für den gewählten Monat -->
+  <section class="summary-card">
+    <div class="summary-item">
+      <span class="summary-label">Schichten</span>
+      <span class="summary-value">{{ filteredEntries.length }}</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Gesamt (netto)</span>
+      <span class="summary-value accent">{{ totalMonthTime }}</span>
+    </div>
+  </section>
+
+  <!-- Gefilterte Liste -->
+  @if (filteredEntries.length > 0) {
+    <section class="history-list">
+      @for (entry of filteredEntries; track entry.id) {
+        <article class="history-item">
+          <div class="history-info">
+            <span class="history-date">{{ entry.date }}</span>
+            <span class="history-times">
+              {{ entry.startTime }} – {{ entry.endTime }} ({{ entry.breakMinutes }} Min. Pause)
+            </span>
+          </div>
+
+          <div class="history-actions">
+            <span class="history-hours">{{ entry.netWorkTime }}</span>
+            <button
+              type="button"
+              class="delete-btn"
+              (click)="deleteEntry(entry.id)"
+              aria-label="Eintrag löschen"
+            >
+              ✕
+            </button>
+          </div>
+        </article>
+      }
+    </section>
+  } @else {
+    <section class="empty-state">
+      <p>Für {{ currentMonthName }} sind noch keine Schichten gespeichert.</p>
+    </section>
+  }
+</main>
