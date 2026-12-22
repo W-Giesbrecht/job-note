@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { TimeService, WorkEntry } from '../../services/time';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [],
@@ -9,6 +10,12 @@ import { TimeService, WorkEntry } from '../../services/time';
 })
 export class TimeOverview {
   private readonly timeService = inject(TimeService);
+  private readonly router = inject(Router);
+
+  editEntry(entry: WorkEntry): void {
+  this.timeService.setEntryToEdit(entry);
+  this.router.navigate(['/time-tracking']);
+}
 
   private readonly now = new Date();
   selectedMonth = this.now.getMonth();

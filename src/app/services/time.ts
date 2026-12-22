@@ -16,6 +16,18 @@ export class TimeService {
   private readonly storageKey = 'jobnote_work_entries';
   private entries: WorkEntry[] = [];
 
+  private entryToEdit: WorkEntry | null = null;
+
+  setEntryToEdit(entry: WorkEntry): void {
+    this.entryToEdit = entry;
+  }
+
+  consumeEntryToEdit(): WorkEntry | null {
+    const entry = this.entryToEdit;
+    this.entryToEdit = null; // Direkt wieder leeren, damit es nur 1x geladen wird
+    return entry;
+  }
+
   constructor() {
     this.loadEntries();
   }
@@ -34,6 +46,13 @@ export class TimeService {
   // Schicht anhand der ID löschen und sofort sichern
   deleteEntry(id: number): void {
     this.entries = this.entries.filter((entry) => entry.id !== id);
+    this.saveToStorage();
+  }
+
+  updateEntry(updatedEntry: WorkEntry): void {
+    this.entries = this.entries.map((entry) =>
+      entry.id === updatedEntry.id ? updatedEntry : entry
+    );
     this.saveToStorage();
   }
 
