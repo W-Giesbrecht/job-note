@@ -13,11 +13,12 @@ export class TimeTracking implements OnInit {
 
   // 1. EIGENSCHAFTEN (Variablen)
   editingId: number | null = null;
-  editingDate: string | null = null;
 
   statusMessage = signal<string | null>(null);
   private messageTimer: ReturnType<typeof setTimeout> | null = null;
 
+  // Format des Datumsfelds: "2026-12-30"
+  date = this.todayIso();
   startTime = '06:00';
   endTime = '14:45';
   breakMinutes = 45;
@@ -34,6 +35,26 @@ export class TimeTracking implements OnInit {
   // Holt sich die Liste immer direkt aus dem zentralen Service
   get entries(): WorkEntry[] {
     return this.timeService.getEntries();
+  }
+
+  // Heutiges Datum in lokaler Zeit (toISOString() wäre UTC und nachts evtl. der falsche Tag)
+  private todayIso(): string {
+    const now = new Date();
+    const month = (now.getMonth() + 1).toString().padStart(2, '0');
+    const day = now.getDate().toString().padStart(2, '0');
+    return `${now.getFullYear()}-${month}-${day}`;
+  }
+
+  // "2026-12-30" -> "30.12.2026" (so werden Schichten gespeichert)
+  private toGermanDate(isoDate: string): string {
+    const [year, month, day] = isoDate.split('-').map(Number);
+    return `${day}.${month}.${year}`;
+  }
+
+  // "30.12.2026" -> "2026-12-30" (für das Datumsfeld)
+  private toIsoDate(germanDate: string): string {
+    const [day, month, year] = germanDate.split('.');
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
   }
 
   private toMinutes(time: string): number {
@@ -66,13 +87,16 @@ export class TimeTracking implements OnInit {
   }
 
   saveEntry(): void {
-    const today = new Date().toLocaleDateString('de-DE');
+    if (!this.date) {
+      return;
+    }
+    const date = this.toGermanDate(this.date);
 
-    if (this.editingId !== null && this.editingDate !== null) {
+    if (this.editingId !== null) {
       // Bestehende Schicht aktualisieren
       const updatedEntry: WorkEntry = {
         id: this.editingId,
-        date: this.editingDate,
+        date,
         startTime: this.startTime,
         endTime: this.endTime,
         breakMinutes: this.breakMinutes,
@@ -86,7 +110,7 @@ export class TimeTracking implements OnInit {
 
     const newEntry: WorkEntry = {
       id: Date.now(),
-      date: today,
+      date,
       startTime: this.startTime,
       endTime: this.endTime,
       breakMinutes: this.breakMinutes,
@@ -100,7 +124,7 @@ export class TimeTracking implements OnInit {
   // Schicht zurück in den Rechner laden
   editEntry(entry: WorkEntry): void {
     this.editingId = entry.id;
-    this.editingDate = entry.date;
+    this.date = this.toIsoDate(entry.date);
     this.startTime = entry.startTime;
     this.endTime = entry.endTime;
     this.breakMinutes = entry.breakMinutes;
@@ -112,7 +136,8 @@ export class TimeTracking implements OnInit {
   // Bearbeiten abbrechen
   cancelEdit(): void {
     this.editingId = null;
-    this.editingDate = null;
+    // Zurück auf heute, damit die nächste Schicht nicht am alten Datum landet
+    this.date = this.todayIso();
   }
 
   deleteEntry(id: number): void {

@@ -41,6 +41,7 @@
         letter-spacing: 0.05em;
       }
 
+      input[type='date'],
       input[type='time'] {
         width: 100%;
         padding: 1.6rem;
@@ -158,6 +159,11 @@
         transform: scale(0.96);
       }
 
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
       &.saved {
         background-color: #2ce6c2;
         color: #0b1619;
@@ -166,7 +172,7 @@
       }
 
       @media (hover: hover) {
-        &:hover {
+        &:hover:not(:disabled) {
           opacity: 0.9;
         }
       }

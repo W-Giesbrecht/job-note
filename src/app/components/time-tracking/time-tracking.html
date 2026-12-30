@@ -6,6 +6,11 @@
 
   <section class="calculator-card">
     <div class="time-field">
+      <label for="shift-date">Datum (Schichtbeginn)</label>
+      <input id="shift-date" type="date" [(ngModel)]="date" />
+    </div>
+
+    <div class="time-field">
       <label for="start-time">Start</label>
       <input id="start-time" type="time" [(ngModel)]="startTime" />
     </div>
@@ -40,6 +45,7 @@
       type="button"
       class="save-btn"
       [class.saved]="statusMessage() !== null"
+      [disabled]="!date"
       (click)="saveEntry()"
     >
       @if (statusMessage()) {

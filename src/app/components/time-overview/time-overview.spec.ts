@@ -1,11 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TimeOverview } from './time-overview';
+import { TimeService } from '../../services/time';
 
 describe('TimeOverview', () => {
   let component: TimeOverview;
   let fixture: ComponentFixture<TimeOverview>;
 
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [TimeOverview],
     }).compileComponents();
@@ -17,5 +19,47 @@ describe('TimeOverview', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should list the shifts of the month with the earliest day first', () => {
+    const service = TestBed.inject(TimeService);
+    ['9.3.2026', '10.3.2026', '2.3.2026', '1.4.2026'].forEach((date, id) =>
+      service.addEntry({
+        id,
+        date,
+        startTime: '06:00',
+        endTime: '14:45',
+        breakMinutes: 45,
+        netWorkTime: '8:00 h',
+      }),
+    );
+    component.selectedMonth = 2;
+    component.selectedYear = 2026;
+    expect(component.filteredEntries.map((entry) => entry.date)).toEqual([
+      '2.3.2026',
+      '9.3.2026',
+      '10.3.2026',
+    ]);
+  });
+
+  it('should sort shifts on the same day by start time', () => {
+    const service = TestBed.inject(TimeService);
+    ['06:00', '18:00', '12:00'].forEach((startTime, id) =>
+      service.addEntry({
+        id,
+        date: '9.3.2026',
+        startTime,
+        endTime: '20:00',
+        breakMinutes: 0,
+        netWorkTime: '2:00 h',
+      }),
+    );
+    component.selectedMonth = 2;
+    component.selectedYear = 2026;
+    expect(component.filteredEntries.map((entry) => entry.startTime)).toEqual([
+      '06:00',
+      '12:00',
+      '18:00',
+    ]);
   });
 });

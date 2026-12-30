@@ -13,9 +13,9 @@ export class TimeOverview {
   private readonly router = inject(Router);
 
   editEntry(entry: WorkEntry): void {
-  this.timeService.setEntryToEdit(entry);
-  this.router.navigate(['/time-tracking']);
-}
+    this.timeService.setEntryToEdit(entry);
+    this.router.navigate(['/time-tracking']);
+  }
 
   private readonly now = new Date();
   selectedMonth = this.now.getMonth();
@@ -60,18 +60,25 @@ export class TimeOverview {
     }
   }
 
-  // Filtert alle Schichten für den gewählten Monat & das Jahr
+  // Filtert alle Schichten für den gewählten Monat & das Jahr, frühester Tag zuerst
   // Erwartetes Datumsformat aus toLocaleDateString('de-DE'): "21.12.2026"
   get filteredEntries(): WorkEntry[] {
-    return this.timeService.getEntries().filter((entry) => {
-      const parts = entry.date.split('.');
-      if (parts.length !== 3) return false;
+    return this.timeService
+      .getEntries()
+      .filter((entry) => {
+        const parts = entry.date.split('.');
+        if (parts.length !== 3) return false;
 
-      const entryMonth = Number(parts[1]) - 1; // -1, weil JS-Monate bei 0 starten
-      const entryYear = Number(parts[2]);
+        const entryMonth = Number(parts[1]) - 1; // -1, weil JS-Monate bei 0 starten
+        const entryYear = Number(parts[2]);
 
-      return entryMonth === this.selectedMonth && entryYear === this.selectedYear;
-    });
+        return entryMonth === this.selectedMonth && entryYear === this.selectedYear;
+      })
+      .sort(
+        (a, b) =>
+          // Gleicher Monat, also reicht der Tag. Am selben Tag entscheidet die Startzeit.
+          parseInt(a.date, 10) - parseInt(b.date, 10) || a.startTime.localeCompare(b.startTime),
+      );
   }
 
   // Rechnet alle Netto-Stunden im ausgewählten Monat zusammen
