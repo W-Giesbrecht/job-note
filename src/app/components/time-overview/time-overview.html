@@ -44,7 +44,7 @@
             <button
               type="button"
               class="delete-btn"
-              (click)="deleteEntry(entry.id)"
+              (click)="askDelete(entry)"
               aria-label="Eintrag löschen"
             >
               ✕
@@ -66,4 +66,27 @@
       <p>Für {{ currentMonthName }} sind noch keine Schichten gespeichert.</p>
     </section>
   }
+
+  <!-- Rückfrage vor dem Löschen; (close) feuert auch bei der Esc-Taste -->
+  <dialog
+    #deleteDialog
+    class="delete-dialog"
+    aria-labelledby="delete-dialog-title"
+    aria-describedby="delete-dialog-text"
+    (close)="entryToDelete.set(null)"
+  >
+    <h2 id="delete-dialog-title">Schicht löschen?</h2>
+    <div id="delete-dialog-text">
+      @if (entryToDelete(); as entry) {
+        <p class="dialog-entry">{{ entry.date }}, {{ entry.startTime }} – {{ entry.endTime }}</p>
+      }
+      <p>Das kann nicht rückgängig gemacht werden.</p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="dialog-cancel" autofocus (click)="cancelDelete()">
+        Abbrechen
+      </button>
+      <button type="button" class="dialog-ok" (click)="confirmDelete()">OK</button>
+    </div>
+  </dialog>
 </main>

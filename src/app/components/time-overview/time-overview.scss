@@ -1,3 +1,5 @@
+@use '../../../styles/variables' as v;
+
 .overview-container {
   padding: 2.4rem 1.6rem;
   max-width: 60rem;
@@ -203,17 +205,70 @@
 
           &:active {
             transform: scale(0.92);
-            color: #ff6b6b;
-            border-color: #ff6b6b;
+            color: v.$color-danger;
+            border-color: v.$color-danger;
           }
 
           @media (hover: hover) {
             &:hover {
-              color: #ff6b6b;
-              border-color: #ff6b6b;
+              color: v.$color-danger;
+              border-color: v.$color-danger;
             }
           }
         }
+      }
+    }
+  }
+
+  .delete-dialog {
+    width: calc(100% - 3.2rem);
+    max-width: 36rem;
+    margin: auto; // zentriert das Fenster (styles.scss setzt alle Abstände auf 0)
+    padding: 2.4rem;
+    color: var(--text-primary);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1.6rem;
+    text-align: center;
+
+    &::backdrop {
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    p {
+      font-size: 1.4rem;
+      color: var(--text-muted);
+    }
+
+    .dialog-entry {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .dialog-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2.4rem;
+
+      button {
+        padding: 1.2rem;
+        font-weight: 700;
+        border: 1px solid var(--border-color);
+        border-radius: 1rem;
+      }
+
+      .dialog-ok {
+        color: var(--bg-card);
+        background-color: v.$color-danger;
+        border-color: v.$color-danger;
       }
     }
   }

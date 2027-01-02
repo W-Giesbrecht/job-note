@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { TimeService, WorkEntry } from '../../services/time';
 import { Router } from '@angular/router';
 
@@ -16,6 +16,10 @@ export class TimeOverview {
     this.timeService.setEntryToEdit(entry);
     this.router.navigate(['/time-tracking']);
   }
+
+  // Schicht, für die gerade die Löschen-Rückfrage offen ist
+  readonly entryToDelete = signal<WorkEntry | null>(null);
+  private readonly deleteDialog = viewChild.required<ElementRef<HTMLDialogElement>>('deleteDialog');
 
   private readonly now = new Date();
   selectedMonth = this.now.getMonth();
@@ -98,7 +102,27 @@ export class TimeOverview {
     return `${totalHours}:${restMinutes.toString().padStart(2, '0')} h`;
   }
 
-  deleteEntry(id: number): void {
+  // ✕ gedrückt: erst nachfragen, noch nichts löschen
+  askDelete(entry: WorkEntry): void {
+    this.entryToDelete.set(entry);
+    this.deleteDialog().nativeElement.showModal();
+  }
+
+  // OK gedrückt
+  confirmDelete(): void {
+    const entry = this.entryToDelete();
+    if (entry) {
+      this.deleteEntry(entry.id);
+    }
+    this.deleteDialog().nativeElement.close();
+  }
+
+  // Abbrechen gedrückt
+  cancelDelete(): void {
+    this.deleteDialog().nativeElement.close();
+  }
+
+  private deleteEntry(id: number): void {
     this.timeService.deleteEntry(id);
   }
 }

@@ -1,3 +1,5 @@
+@use 'styles/variables' as v;
+
 @font-face {
   font-family: 'Plus Jakarta Sans';
   src: url('/fonts/plus-jakarta-sans-regular.woff2') format('woff2');
@@ -22,15 +24,15 @@
   font-display: swap;
 }
 
+// Übergang: Die alten Namen zeigen auf die neuen Farben, bis alle Seiten umgestellt sind.
+// --accent-color ist absichtlich dunkel, denn Orange bekommt nur der Hauptknopf.
 :root {
-  --bg-primary: #0b1116;
-  --bg-card: #131c24;
-  --text-primary: #f0f6f8;
-  --text-muted: #8fa3b0;
-  --accent-color: #2ce6c2;
-  --accent-secondary: #1e7898;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-color-hover: #3acbb3;
+  --bg-primary: #{v.$color-background};
+  --bg-card: #{v.$color-card};
+  --text-primary: #{v.$color-text};
+  --text-muted: #{v.$color-text-muted};
+  --accent-color: #{v.$color-text};
+  --border-color: #{v.$color-border};
 }
 
 *,
@@ -48,10 +50,10 @@ html {
 
 body {
   min-height: 100vh;
-  font-size: 1.6rem;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  font-size: v.$font-size-body;
+  font-family: v.$font-family;
+  background-color: v.$color-background;
+  color: v.$color-text;
   line-height: 1.5;
 }
 
@@ -61,11 +63,7 @@ a {
 }
 
 button {
-  font-family:
-    'Plus Jakarta Sans',
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
+  font-family: v.$font-family;
   font-size: inherit;
   color: inherit;
   background: none;

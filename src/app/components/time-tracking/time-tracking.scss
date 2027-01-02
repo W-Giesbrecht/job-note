@@ -1,3 +1,5 @@
+@use '../../../styles/variables' as v;
+
 .time-container {
   padding: 2.4rem 1.6rem;
   max-width: 60rem; // Etwas schmaler als die Home-Seite, damit der Rechner kompakt bleibt
@@ -26,7 +28,7 @@
     display: flex;
     flex-direction: column;
     gap: 2.4rem;
-    box-shadow: 0 0.4rem 1.6rem rgba(0, 0, 0, 0.2);
+    box-shadow: v.$shadow-card;
 
     .time-field {
       display: flex;
@@ -53,7 +55,7 @@
         background-color: var(--bg-primary);
         border: 1px solid var(--border-color);
         border-radius: 1.2rem;
-        color-scheme: dark; // Sorgt dafür, dass das kleine Uhr-Symbol im Dark Mode hell bleibt!
+        color-scheme: light; // Uhr- und Kalender-Symbol bleiben dunkel, auch wenn das Handy im Dark Mode ist
         transition: border-color 0.2s ease;
 
         &:focus {
@@ -118,7 +120,7 @@
       gap: 0.4rem;
       padding: 2rem;
       background-color: var(--bg-primary);
-      border: 1px solid rgba(44, 230, 194, 0.35);
+      border: 1px solid var(--border-color);
       border-radius: 1.2rem;
 
       .result-label {
@@ -142,8 +144,8 @@
       font-size: 1.6rem;
       font-weight: 700;
       font-family: inherit;
-      color: var(--bg-primary);
-      background-color: var(--accent-color);
+      color: v.$color-on-accent;
+      background-color: v.$color-accent;
       border: none;
       border-radius: 1.2rem;
       cursor: pointer;
@@ -165,9 +167,6 @@
       }
 
       &.saved {
-        background-color: #2ce6c2;
-        color: #0b1619;
-        box-shadow: 0 0 2rem rgba(44, 230, 194, 0.55);
         transform: scale(1.02);
       }
 
